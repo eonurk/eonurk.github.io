@@ -806,3 +806,10 @@ a.duo-streak:hover { background: #f8fafc; }
   .duo-me { gap: 6px; }
 }
 @media (max-width: 639px) { .duo-me .streak-lab { display: none; } .duo-me .streak-num { font-size: 20px; } }
+/* Phones: my name in the top-left corner of the header */
+.brand-m { display: none; }
+@media (max-width: 760px) {
+  .site-header .bar { justify-content: space-between; }
+  .brand-m { display: block; margin-right: auto; font-size: 16px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .brand-m:hover { color: var(--orange-ink); }
+}
