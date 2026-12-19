@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The AI Renaissance: From small starts to a Brave New World · Onur Karakaslar</title>
+  <meta name="description" content="Generative Pretrained Transformer, or GPT. It all started in 2012 with AlexNet, written by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton. In the 1960s,…">
+  <meta name="author" content="Emin Onur Karakaslar">
+  <link rel="canonical" href="https://eonurk.com/2024/12/01/the-ai-renaissance-from-small-starts-to-a-brave-new-world/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://eonurk.com/2024/12/01/the-ai-renaissance-from-small-starts-to-a-brave-new-world/">
+  <meta property="og:title" content="The AI Renaissance: From small starts to a Brave New World · Onur Karakaslar">
+  <meta property="og:description" content="Generative Pretrained Transformer, or GPT. It all started in 2012 with AlexNet, written by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton. In the 1960s,…">
+  <meta property="og:image" content="https://eonurk.com/assets/img/avatar.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@eonurkara">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23f97316'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='white'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css?v=13">
+</head>
+<body class="writing-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wide bar">
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/#about">About</a>
+      <a href="/#papers">Papers</a>
+      <a href="/#news">News</a>
+      <a href="/#projects">Projects</a>
+      <a href="/writing/" class="active">Writing</a>
+    </nav>
+    <div class="head-actions">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    </div>
+  </div>
+</header>
+<main id="main" class="wrap post-wrap">
+  <a class="back-link" href="/writing/">← All writing</a>
+  <article>
+    <header class="post-head">
+      <time datetime="2024-12-01">1 December 2024</time><span class="dot">·</span><span>5 min read</span>
+      <h1>The AI Renaissance: From small starts to a Brave New World</h1>
+    </header>
+    
+    <div class="article prose">
+<p>Generative Pretrained <em>Transformer</em>, or GPT.</p>
+
+
+
+<p>It all started in 2012 with AlexNet, written by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton.</p>
+
+
+
+<p>In the 1960s, perceptrons took their first steps with Hinton and his colleagues through backpropagation. However, AlexNet was the first to show the world how powerful these methods could truly be.</p>
+
+
+
+<p>ImageNet, a massive dataset compiled over years from millions of different objects, had been used until 2012 by extracting object features manually. Algorithms like SIFT, for instance, were widely utilized when I first encountered neural networks in 2015.</p>
+
+
+
+<p>However, AlexNet completely overturned this approach. At the annual ImageNet competition in 2012, AlexNet revolutionized the field, halving the error rates of previous algorithms and winning the competition. It was a pivotal moment, marking the end of the quiet era for neural networks since the 1980s. Just one year later, all groups participating in the competition were using neural networks.</p>
+
+
+
+<p>This caused a wake-up call for major companies, sparking a race to recruit machine learning and AI experts. Google acquired DeepMind and gave it autonomy, while Facebook (then known as Facebook Artificial Intelligence Research, or FAIR) established its own research division. Most companies began to focus on open-source research, realizing that open-source code fosters a self-sustaining ecosystem.</p>
+
+
+
+<p>The more research these big companies shared, the greater the interactions. This increased the number of beneficiaries, which in turn raised the number of skilled people using these platforms.</p>
+
+
+
+<p>Within a few years of 2012, papers with hundreds of thousands of citations were being written. Researchers quickly discovered methods to train neural networks much faster, more effectively, and systematically.</p>
+
+
+
+<p>Notable advancements included:</p>
+
+
+
+<p>• Parameter initialization algorithms replacing random initialization, enabling faster convergence.</p>
+
+
+
+<p>• Residual connections to allow gradients to flow seamlessly from output to input.</p>
+
+
+
+<p>• Dropout to train sub-networks efficiently during training.</p>
+
+
+
+<p>• Advanced optimization algorithms like Adam replacing simpler gradient descent methods.</p>
+
+
+
+<p>• ReLU (Rectified Linear Unit) replacing costly sigmoid functions, with further innovations like GELU (Gaussian Error Linear Unit) to address ReLU’s issues.</p>
+
+
+
+<p>• Batch normalization and layer normalization, ensuring more stable training.</p>
+
+
+
+<p>In addition, NVIDIA’s chips and CUDA architecture, alongside Meta’s PyTorch, became widely accessible. The stage was set for a revolution!</p>
+
+
+
+<p><strong>The Rise of Transformers</strong></p>
+
+
+
+<p>Google assigned a team a critical task: neural network-based translation—e.g., translating a sentence from French to English.</p>
+
+
+
+<p>The team had everything they needed: NVIDIA chips, open-source code, and Google’s TensorFlow framework. However, they faced two major issues. First, existing architectures like LSTMs (Long Short-Term Memory networks) couldn’t fully leverage parallelism. Second, these models had a tendency to quickly forget previous context.</p>
+
+
+
+<p>Fortunately, the team was in the right place at the right time. Some of them knew about attention, an algorithm introduced in 2015, and understood how to parallelize it for language tasks.</p>
+
+
+
+<p>Their initial idea was to generate multiple training samples. Take the word “Ahmet,” for example:</p>
+
+
+
+<p>• Predicting each next letter creates training examples like:</p>
+
+
+
+<p>A -&gt; H, AH -&gt; M, AHM -&gt; E, AHME -&gt; T.</p>
+
+
+
+<p>This method became the foundation of one of the architecture’s core ideas: <em>Next Token Prediction</em>.</p>
+
+
+
+<p>The next step was parallelizing next-token prediction. The model could process multiple examples simultaneously within a given window size.</p>
+
+
+
+<p>Finally, <em>attention</em> allowed the model to consider previous tokens while processing a given input. These innovations combined to create the greatest weapon of the revolution: the Transformer.</p>
+
+
+
+<p>The paper introducing it, Attention Is All You Need, was one of history’s most cleverly titled works.</p>
+
+
+
+<p>The Transformer was both efficient—easy to train—and simple to implement. With just a few hundred lines of code, you could write a Transformer model.</p>
+
+
+
+<p><strong>Scaling Up: Neural Scaling Laws</strong></p>
+
+
+
+<p>From this point forward, the bottleneck wasn’t architecture—it was data. The more data, the better the Transformer. While everyone had some ideas about what was needed, the definitive answer came in 2019 from OpenAI, co-founded by Ilya Sutskever, who had played a key role in the 2012 revolution.</p>
+
+
+
+<p>The Neural Scaling Laws were clear:</p>
+
+
+
+<p>• More data</p>
+
+
+
+<p>• Larger neural networks</p>
+
+
+
+<p>• More compute</p>
+
+
+
+<p>When these three elements were combined, models improved systematically. Remarkably, the performance of a model could be predicted before training, simply by considering the data size, model size, and computational power.</p>
+
+
+
+<p>This paper triggered a cold war still ongoing today. Countries are now competing for bigger, more powerful chips. The tensions in Taiwan and the U.S.’s restrictions on ASML’s exports to China stem from this. NVIDIA becoming the world’s largest company is a direct result of this technological race.</p>
+
+
+
+<p>This represents perhaps the greatest scientific breakthrough since the atomic bomb. While its true impact is hard to fully grasp today, its seriousness is undeniable.</p>
+
+
+
+<p><strong>Personal Notes</strong></p>
+
+
+
+<p>As humans, we stubbornly cling to the notion of being the center of the universe—a lesson we failed to learn from Galileo.</p>
+
+
+
+<p>Let me give you a simple example. If you have a pet dog at home and it obeys your command to “give paw,” you call it smart. Now, where do you think GPT stands compared to you or your smart dog?</p>
+
+
+
+<p>We must stop placing ourselves at the center of everything. Humanity has created the second most intelligent entity known to us (for now), and this is no longer a joke. Unlike before, we’ve reached something unprecedented. We’ve moved from apes learning a few hundred words to GPT, capable of explaining quantum mechanics in mind-boggling detail.</p>
+
+
+
+<p>We need to be incredibly careful, as this is a heavy responsibility that most people still struggle to fully comprehend.</p>
+
+
+
+<p><strong>Some Predictions</strong></p>
+
+
+
+<p>1. Brainwave Decoding</p>
+
+
+
+<p>We’re already reconstructing sentences from brainwaves. Even relatively primitive models like GPT-2 can accomplish this effectively. Although differences in individual brainwaves present a challenge, history suggests these differences may not be as significant as we think. With more brainwave data, this problem might be solvable.</p>
+
+
+
+<p>(See: Apple AirPods sensor system)</p>
+
+
+
+<p>The ability for corporations to read your thoughts isn’t science fiction—it’s a terrifyingly real possibility. Imagine your thoughts being read—the end of personal freedom as we know it.</p>
+
+
+
+<p>2. Embodied AI</p>
+
+
+
+<p>Today’s AI systems lack physical bodies, but there’s no reason they couldn’t have one. With a few sensors attached to your limbs, robots could learn to walk in the cloud flawlessly—and this is already happening. Companies like Tesla may seem advanced, but they’re a few years behind. (See: Torso by Clone)</p>
+
+
+
+<p>NVIDIA is now focused on creating digital twins for robots in the cloud. These twins will pave the way for mass-produced robots costing $10–20K that could outperform humans in speed, durability, and precision.</p>
+
+
+
+<p>The implications are chilling. Imagine robots programmed with harmful biases like “Turks are bad”—the consequences could be catastrophic.</p>
+
+
+
+<p>These predictions may sound fantastical, but sadly, I see no barriers preventing their realization. On the contrary, trillions of dollars are being invested, and nations are prepared to burn everything down to ensure this technology advances.</p>
+
+
+
+<p><em>Onur</em></p>
+
+
+
+<p>[This piece was translated from Turkish via GPT-4o]</p>
+    </div>
+  </article>
+  <section class="section more-writing">
+    <div class="sec-head"><h2>More writing</h2><a class="sec-link" href="/writing/">All posts</a></div>
+    <ol class="rows">
+      <li><a class="wrow post" href="/2025/12/27/how-to-stream-kick-from-ps5-for-free/"><time datetime="2025-12-27">Dec 2025</time><span class="wmain"><h3>How to stream Kick from PS5 (For Free)</h3><span class="teaser">Streaming from a PS5 to Kick is notoriously annoying because Sony doesn’t have a native app for it. Most people tell you to buy a $150 capture card.…</span></span></a></li>
+      <li><a class="wrow post" href="/2025/06/16/enhancing-user-experience-via-storytelling/"><time datetime="2025-06-16">Jun 2025</time><span class="wmain"><h3>How Storytelling Fixed My Broken User Experience</h3><span class="teaser">I have been toying with a side project of mine (DuoBook) for a while now. I’ve always thought first comes the working product, then the design. Oh…</span></span></a></li>
+      <li><a class="wrow post" href="/2024/11/02/its-time-for-bulk-transcriptomics-to-shine/"><time datetime="2024-11-02">Nov 2024</time><span class="wmain"><h3>It’s time for bulk transcriptomics to shine</h3><span class="teaser">Working on latest technology is cool! Currently, I am trying to wrap up my PhD where I analyzed single cell multi-omics data. It is cool, very cool…</span></span></a></li>
+    </ol>
+  </section>
+</main>
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Emin Onur Karakaslar</span>
+    <a class="sec-link" href="/">eonurk.com</a>
+  </div>
+</footer>
+<script>
+  (function () {
+    var nav = document.getElementById('nav'), b = document.getElementById('menuBtn');
+    b.addEventListener('click', function () { var o = !nav.classList.contains('open'); nav.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); });
+  })();
+</script>
+</body>
+</html>
