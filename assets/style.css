@@ -1,6 +1,6 @@
 /* ==========================================================
    eonurk.com
-   Follows DuoBook's look: Quicksand, white canvas, slate text,
+   Figtree type, white canvas, slate text,
    thin slate-200 borders, amber→orange accents used sparingly,
    and a wooden bookshelf with photo-cover books.
    ========================================================== */
@@ -30,7 +30,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 body {
   margin: 0;
-  font-family: "Quicksand", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.6;
@@ -816,7 +816,107 @@ a.duo-streak:hover { background: #f8fafc; }
 /* Phones: photo + name in the header; the About card drops its photo there */
 @media (max-width: 760px) {
   .brand-m { display: flex; align-items: center; gap: 10px; }
-  .brand-m img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line); }
-  .about-head .about-photo { display: none; }
 }
 @media (max-width: 760px) { .about-links { padding-left: 0; margin-left: -6px; } }
+/* Phones: "Now at dsm-firmenich" status chip in the header's top-left */
+.now-chip { display: none; }
+@media (max-width: 760px) {
+  .site-header .bar { justify-content: space-between; }
+  .now-chip { display: inline-flex; align-items: center; gap: 7px; margin-right: auto; padding: 7px 12px 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); transition: border-color .2s; }
+  .now-chip:hover { border-color: #cbd5e1; }
+  .now-chip img { height: 11px; width: auto; display: block; }
+  .now-dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+  .now-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #22c55e; animation: nowPulse 2s ease-out infinite; }
+}
+@keyframes nowPulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .now-dot::after { animation: none; } }
+/* Phones: no header bar; search + menu float as a pill at the top right */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 16px; }
+  .site-header { position: fixed; top: 0; left: 0; right: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none; }
+  .site-header .bar { justify-content: flex-end; height: auto; padding-top: 12px; }
+  .site-header .head-actions { pointer-events: auto; gap: 0; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 6px 18px rgba(15, 23, 42, .08); }
+  .site-header .head-actions .icon-btn, .site-header .head-actions .menu-btn { width: 38px; height: 38px; border-radius: 999px; border: 0; background: transparent; box-shadow: none; }
+  .site-header .head-actions .menu-btn:hover { transform: none; background: var(--soft); }
+  .search-pop { pointer-events: auto; top: 62px; }
+  .nav { top: 62px; }
+  #about { padding-top: 22px; }
+  .writing-page main, .post-wrap { padding-top: 18px; }
+}
+/* Phones: social links share the top row with the floating pill */
+@media (max-width: 760px) {
+  #about { padding-top: 18px; }
+  .about-head .about-links { order: -1; flex-basis: 100%; max-width: calc(100% - 92px); margin: 0 0 14px -6px; padding-left: 0; }
+}
+@media (max-width: 760px) {
+  .about-head .about-links { max-width: none; flex: 0 0 100%; box-sizing: border-box; padding-right: 92px; }
+}
+/* Phones: no menu, nothing floating; just a search icon in line with the social links */
+@media (max-width: 760px) {
+  .site-header { position: absolute; }
+  .site-header .menu-btn, .site-header .nav { display: none !important; }
+  .site-header .head-actions { background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 3px 0; }
+  .about-head .about-links { padding-right: 52px; }
+}
+/* Professional pass: Palatino, a real name heading, larger portrait */
+body { font-size: 17px; }
+h1, h2, h3, .sec-head h2, .shelf-title { font-weight: 700; letter-spacing: 0; }
+.about-head { gap: 18px; }
+.about-head .about-photo { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; }
+.about-id h1 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.005em; margin-bottom: 4px; }
+.about-id .role { font-size: 16px; }
+.about-bio { font-size: 17.5px; line-height: 1.7; }
+.sec-head h2 { font-size: 24px; }
+@media (max-width: 760px) {
+  .about-head { gap: 14px; }
+  .about-head .about-photo { width: 64px; height: 64px; }
+  .about-id h1 { font-size: 24px; }
+  .about-id .role { font-size: 15px; }
+  .about-bio { font-size: 17px; }
+  .sec-head h2 { font-size: 22px; }
+}
+.about-bio { margin-top: 18px; }
+/* Roboto sizing */
+body { font-size: 16px; }
+.about-id h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+.about-bio { font-size: 16.5px; line-height: 1.65; }
+.sec-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+@media (max-width: 760px) { .about-id h1 { font-size: 23px; } .about-bio { font-size: 16px; } .sec-head h2 { font-size: 20px; } }
+/* Inter sizing */
+.about-id h1 { letter-spacing: -0.02em; }
+.sec-head h2 { letter-spacing: -0.015em; font-weight: 600; }
+.about-bio { font-size: 16px; line-height: 1.7; }
+@media (max-width: 760px) { .about-bio { font-size: 15.5px; } }
+.article, .prose { overflow-wrap: anywhere; }
+/* Manrope sizing */
+.about-id h1 { font-weight: 800; letter-spacing: -0.02em; }
+.sec-head h2 { font-weight: 700; letter-spacing: -0.015em; }
+.about-bio { font-size: 16px; line-height: 1.7; }
+/* Figtree sizing */
+.about-id h1 { font-weight: 700; letter-spacing: -0.015em; }
+.about-bio { font-size: 16.5px; }
+@media (max-width: 760px) { .about-bio { font-size: 16px; } }
+/* Social links on their own row, under the photo */
+.about-head { flex-wrap: wrap; }
+.about-head .about-links { order: 3; flex: 0 0 100%; max-width: none; margin: 2px 0 0 -6px; padding: 0; justify-content: flex-start; }
+@media (max-width: 760px) {
+  #about { padding-top: 58px; }
+  .about-head .about-links { order: 3; margin: 0 0 0 -6px; padding: 0; }
+}
+/* No search: phones have an empty header, so pull the About block back up */
+@media (max-width: 760px) { #about { padding-top: 24px; } .site-header .head-actions { display: none; } }
+/* No header bar at all: the page opens straight on the About block */
+.site-header { display: none !important; }
+#about { padding-top: 56px; }
+.writing-page main, .post-wrap { padding-top: 40px; }
+@media (max-width: 760px) { #about { padding-top: 24px; } .writing-page main, .post-wrap { padding-top: 18px; } }
+/* Professional palette: slate instead of the DuoBook orange */
+:root { --orange: #64748b; --orange-ink: #0f172a; --orange-soft: #f1f5f9; }
+.badge { background: #f1f5f9; color: #334155; }
+.nthumb.icon { border-color: var(--line); }
+.path li.now em, .path .now em { color: #0f172a; font-weight: 700; }
+.sec-link { color: #334155; }
+.sec-link:hover { color: #0f172a; text-decoration: underline; text-underline-offset: 3px; }
+.prose a, a.inline { color: #0f172a; text-decoration-color: #94a3b8; }
+.path .now .mark { border-color: var(--line); }
+.nbody blockquote, .article blockquote { border-left-color: #cbd5e1; }

@@ -221,62 +221,7 @@
   moreBtn.addEventListener('click', function () { showOlder = !showOlder; renderNews(); });
   renderNews();
 
-  /* ---------- Site search ---------- */
-  var q = $('#q'), results = $('#results'), index = [];
-  items.forEach(function (li, i) {
-    li.id = 'news-' + i;
-    var h3 = $('h3', li), alts = $$('img[alt]', h3).map(function (im) { return im.alt; }).join(' ');
-    index.push({ kind: 'News', title: (h3.textContent + alts).replace(/\s+/g, ' ').trim(), text: li.textContent + ' ' + alts, href: '#news-' + i, li: li });
-  });
-  PAPERS.forEach(function (p) { index.push({ kind: 'Paper', title: p.title, text: p.venue + ' ' + p.year + ' ' + p.authors + ' ' + (p.summary || ''), href: '#paper=' + p.id }); });
-  $$('.pcard, .post').forEach(function (el) {
-    index.push({ kind: el.classList.contains('post') ? 'Post' : 'Project', title: ($('b', el) || $('h3', el)).textContent, text: el.textContent, href: el.href });
-  });
-  var searchBtn = $('#searchBtn'), pop = $('#searchPop');
-  function setSearch(open) {
-    pop.hidden = !open; searchBtn.setAttribute('aria-expanded', String(open));
-    if (open) { setMenu(false); q.focus(); } else { q.value = ''; results.innerHTML = ''; }
-  }
-  searchBtn.addEventListener('click', function () { setSearch(pop.hidden); });
-  document.addEventListener('click', function (e) {
-    if (!pop.hidden && !pop.contains(e.target) && !searchBtn.contains(e.target)) setSearch(false);
-  });
-
-  function highlight(s, terms) {
-    var out = esc(s);
-    terms.forEach(function (t) { out = out.replace(new RegExp('(' + esc(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); });
-    return out;
-  }
-  q.addEventListener('input', function () {
-    var v = q.value.trim().toLowerCase();
-    results.innerHTML = '';
-    if (v.length < 2) return;
-    var terms = v.split(/\s+/);
-    var hits = index.filter(function (it) {
-      var hay = (it.title + ' ' + it.text).toLowerCase();
-      return terms.every(function (t) { return hay.indexOf(t) > -1; });
-    }).slice(0, 8);
-    if (!hits.length) { results.innerHTML = '<li class="none">Nothing found. Try “AML”, “aging” or “DuoBook”.</li>'; return; }
-    hits.forEach(function (it) {
-      var li = document.createElement('li'), a = document.createElement('a');
-      a.href = it.href;
-      a.innerHTML = '<span class="kind">' + it.kind + '</span><span>' + highlight(it.title, terms) + '</span>';
-      a.addEventListener('click', function () {
-        if (it.li) { if (it.li.hidden) { showOlder = true; renderNews(); } $('details', it.li).open = true; }
-        setSearch(false);
-      });
-      li.appendChild(a); results.appendChild(li);
-    });
-  });
-  q.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') setSearch(false);
-    if (e.key === 'Enter') { var first = $('a', results); if (first) first.click(); }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); setSearch(true); }
-  });
-
-
+  items.forEach(function (li, i) { li.id = 'news-' + i; });
 
   var yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();
   fromHash();
